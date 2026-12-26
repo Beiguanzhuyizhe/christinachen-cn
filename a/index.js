@@ -67,8 +67,15 @@ export async function mount(el, go) {
     parallax = { x: 0, y: 0 }
   const bg = $('#grid').getContext('2d'),
     fx = $('.notes').getContext('2d')
-  const engine = renderer(el),
-    bank = await images()
+  // Decoding offscreen chapters must not block navigation or the opening street scene.
+  const bank = {}
+  let complete = false
+  const pictures = images(bank).then((assets) => {
+    if (assets !== bank) Object.assign(bank, assets)
+    complete = true
+  })
+  const engine = renderer(el)
+  await Promise.race([pictures, new Promise((resolve) => setTimeout(resolve, 215))])
   const pool = new Map()
   function video(hit) {
     if (!hit?.film || reduce.matches) return null
@@ -86,7 +93,9 @@ export async function mount(el, go) {
   }
   const escapeText = (s) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
   const tail = () =>
-    doc.chapters.at(-1).top + initial - Math.min(curves(tall ? 0.11 : 0.16), curves(0.86) - (tall ? 1050 : 1005))
+    doc.chapters.at(-1).top +
+    initial -
+    Math.min(curves(tall ? 0.11 : 0.16), curves(0.86) - (tall ? 1050 : 1005))
   function build() {
     setHover(null)
     doc = sheets(bank, tall)
@@ -216,12 +225,20 @@ export async function mount(el, go) {
       '<span>' +
       (active === 6 ? '↑' : '↓') +
       '</span> ' +
-      (active === 6 ? tr('回到顶部', 'Back to top') : active ? name(keys[active + 1]) : tr('滚动浏览', 'Scroll'))
+      (active === 6
+        ? tr('回到顶部', 'Back to top')
+        : active
+          ? name(keys[active + 1])
+          : tr('滚动浏览', 'Scroll'))
   }
   function jump(i) {
     setHover(null)
     goal =
-      i === 6 ? max : i === 0 ? 0 : clamp(doc.chapters[i - 1].top + initial - curves(tall ? 0.125 : 0.205), 0, max)
+      i === 6
+        ? max
+        : i === 0
+          ? 0
+          : clamp(doc.chapters[i - 1].top + initial - curves(tall ? 0.125 : 0.205), 0, max)
     if (reduce.matches) offset = goal
     needs = true
   }
@@ -451,7 +468,8 @@ export async function mount(el, go) {
             night ? '#fff4' : '#1223',
             0.85,
           )
-          if (j % 3 === 0) g.drawImage(bank['toy-' + ((item.i + j) % 8)], x - 13, y - 13, 26, 26)
+          const icon = bank['toy-' + ((item.i + j) % 8)]
+          if (j % 3 === 0 && icon?.naturalWidth) g.drawImage(icon, x - 13, y - 13, 26, 26)
           else {
             g.fillStyle = fg
             g.fillRect(x - 2, y - 2, 4, 4)
@@ -577,7 +595,11 @@ export async function mount(el, go) {
         'translateX(calc(-50% + ' + (0.036 * depth + parallax.x * 0.02) * ih + 'px)) scale(' + depth + ')'
       vid.style.transform = poster.style.transform = transform
       $('.signe').style.transform =
-        'translate(-50%, ' + ih * (0.302 - 0.5) * (depth - 1) + 'px) translateX(' + parallax.x * ih * 0.02 + 'px)'
+        'translate(-50%, ' +
+        ih * (0.302 - 0.5) * (depth - 1) +
+        'px) translateX(' +
+        parallax.x * ih * 0.02 +
+        'px)'
       for (let [i, x] of [...intro.querySelectorAll('.actor')].entries())
         x.style.transform =
           'translate(calc(-50% + ' +
@@ -602,6 +624,20 @@ export async function mount(el, go) {
   setup()
   refresh()
   loaded = true
+  if (!complete) {
+    // Preserve the active chapter, links, focus and pointer state while refreshing only the textures.
+    const paintImages = () => {
+      const fresh = sheets(bank, tall)
+      doc.specs = fresh.specs
+      engine.change(doc.specs)
+      needs = true
+    }
+    const slowRefresh = setTimeout(paintImages, 1400)
+    pictures.then(() => {
+      clearTimeout(slowRefresh)
+      paintImages()
+    })
+  }
   render(performance.now())
   raf = requestAnimationFrame(tick)
   window.addEventListener('resize', () => {

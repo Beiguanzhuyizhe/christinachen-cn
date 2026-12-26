@@ -20,13 +20,41 @@
   {"@context":"https://schema.org","@type":"Person","name":"Mohan Chen","alternateName":["陈墨涵","Christina Chen"],"url":"https://www.christinachen.cn/","sameAs":["https://github.com/Beiguanzhuyizhe"]}
   </script>
   <link rel="icon" href="/mark.svg">
+  <script type="importmap">{"imports":{"three":"/vendor/three.module.min.js"}}</script>
   <link rel="modulepreload" href="/vendor/three.core.min.js">
   <link rel="modulepreload" href="/vendor/three.module.min.js">
   <link rel="modulepreload" href="/shared.js">
+  <link rel="modulepreload" href="/content.js">
+  <link rel="modulepreload" href="/pages.js">
+  <link rel="modulepreload" href="/photos.js">
+  <link rel="modulepreload" href="/a/index.js">
+  <link rel="modulepreload" href="/a/render.js">
+  <link rel="modulepreload" href="/a/paper.js">
+  <link rel="modulepreload" href="/a/wire.js">
+  <link rel="preload" as="image" href="/media/mohan.webp">
+  <link rel="preload" as="image" href="/media/jianzhou.webp">
+  <link rel="preload" as="image" href="/media/calico.webp">
+  <link rel="preload" as="image" href="/media/ginger.webp">
+  <link rel="preload" as="image" href="/media/blackbird.webp">
+  <script>
+    (function () {
+      const h = document.documentElement
+      const reel = h.dataset.edition === 'a'
+      let mode
+      try { mode = localStorage.getItem('mohan-mode') } catch {}
+      h.dataset.theme = mode || (reel ? 'dark' : 'light')
+      if (reel) {
+        const image = document.createElement('link')
+        image.rel = 'preload'
+        image.as = 'image'
+        image.fetchPriority = 'high'
+        image.href = h.dataset.theme === 'dark' ? '/media/night.webp' : '/media/day.webp'
+        document.head.append(image)
+      }
+    })()
+  </script>
   <link rel="stylesheet" href="/base.css">
   <link rel="stylesheet" href="/edition.css">
-  <script type="importmap">{"imports":{"three":"/vendor/three.module.min.js"}}</script>
-  <script>try{let h=document.documentElement;h.dataset.theme=localStorage.getItem('mohan-mode')||(h.dataset.edition==='a'?'dark':'light')}catch(e){}</script>
 </head>
 <body>
 <a id="skip" href="#projects">项目 / Projects</a>

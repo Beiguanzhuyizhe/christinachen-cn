@@ -26,40 +26,17 @@ const mono = 'Consolas,monospace'
 const singles = gallery.filter((g) => g.images.length === 1).slice(0, 2)
 const sequence = gallery.find((g) => g.images.length > 1)
 const previews = [...singles.map((g) => g.images[0]), ...(sequence?.images.slice(0, 3) || [])]
-export async function images() {
-  const bank = {}
-  let all = [
-    ...movies,
-    'mohan',
-    'blackbird',
-    'night',
-    'day',
-    'toy-0',
-    'toy-1',
-    'toy-2',
-    'toy-3',
-    'toy-4',
-    'toy-5',
-    'toy-6',
-    'toy-7',
-  ]
-  await Promise.all(
-    all.map(async (id) => {
-      let a = $img(media(id))
-      bank[id] = a
-      await a.decode().catch(() => {})
-    }),
-  )
-  await Promise.all(
-    previews.map(async (f, i) => {
-      let img = $img(f.thumb || f.src)
-      await img.decode().catch(() => {})
-      bank['image' + i] = img
-    }),
-  )
-  const sim = $img('/media/sim-rgb.png')
-  await sim.decode().catch(() => {})
-  bank.sim = sim
+export async function images(bank = {}) {
+  const jobs = []
+  const fetchImage = (key, src) => {
+    const img = (bank[key] = $img(src))
+    jobs.push(img.decode().catch(() => {}))
+  }
+  for (const key of [...movies, 'mohan', 'blackbird', 'night', 'day']) fetchImage(key, media(key))
+  for (let i = 0; i < 8; i++) fetchImage('toy-' + i, media('toy-' + i))
+  previews.forEach((frame, i) => fetchImage('image' + i, frame.thumb || frame.src))
+  fetchImage('sim', '/media/sim-rgb.png')
+  await Promise.all(jobs)
   return bank
 }
 export function sheets(bank, mobile) {
