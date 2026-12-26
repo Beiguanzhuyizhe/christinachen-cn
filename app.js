@@ -298,17 +298,39 @@ function slide(dir = 0) {
   frame = (frame + dir + n) % n
   let f = g.images[frame]
   viewer.innerHTML = `<section><header><button data-dismiss>←　${tr('返回摄影', 'Back to photography')}</button><button class="x" data-dismiss aria-label="${tr('关闭', 'Close')}">×</button></header>
- <img src="${f.src}" alt="${htmlText(f.alt[lang])}" decoding="async"><footer aria-live="polite"><strong>${htmlText(g.title[lang])}　${g.sample ? tr('AI 样张', 'AI sample') : ''}</strong>
+ <div class="photo-frame"><img src="${f.src}" alt="${htmlText(f.alt[lang])}" decoding="async" fetchpriority="high"></div><footer aria-live="polite"><strong>${htmlText(g.title[lang])}　${g.sample ? tr('AI 样张', 'AI sample') : ''}</strong>
  ${n > 1 ? '<button data-dir="-1" aria-label="' + tr('上一张', 'Previous') + '">←</button><span>' + (frame + 1) + ' / ' + n + '</span><button data-dir="1" aria-label="' + tr('下一张', 'Next') + '">→</button>' : ''}</footer></section>`
   viewer.setAttribute('aria-label', g.title[lang])
   if (!viewer.open) viewer.showModal()
+  const panel = viewer.querySelector('.photo-frame')
+  const image = panel.querySelector('img')
+  const neighbor = g.images[(frame + (dir < 0 ? -1 : 1) + n) % n]
+  // The matching gallery preview stays in place until this specific frame decodes.
+  if (f.thumb) panel.style.backgroundImage = 'url("' + f.thumb + '")'
+  image
+    .decode()
+    .then(() => {
+      if (!panel.isConnected || !viewer.open) return
+      panel.classList.add('ready')
+      const connection = navigator.connection
+      if (n > 1 && !connection?.saveData && !/2g/.test(connection?.effectiveType || '')) {
+        const next = new Image()
+        next.fetchPriority = 'low'
+        next.src = neighbor.src
+      }
+    })
+    .catch(() => {
+      if (!panel.isConnected) return
+      if (f.thumb && !image.naturalWidth) image.src = f.thumb
+      panel.classList.add('ready')
+    })
   anim(
-    viewer.querySelector('img'),
+    panel,
     [
-      { opacity: 0.15, transform: 'translateX(' + dir * 22 + 'px) scale(.985)' },
+      { opacity: 0.84, transform: 'translateX(' + dir * 18 + 'px) scale(.994)' },
       { opacity: 1, transform: 'none' },
     ],
-    420,
+    310,
   )
   if (dir) viewer.querySelector('[data-dir="' + dir + '"]')?.focus({ preventScroll: true })
 }
