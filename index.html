@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN" data-edition="a">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0a0b0c">
+  <meta name="description" content="陈墨涵 Mohan Chen — Game AI research, software projects, photography and level design.">
+  <title>陈墨涵 · Mohan Chen</title>
+  <link rel="canonical" href="https://www.christinachen.cn/">
+  <meta property="og:title" content="陈墨涵 · Mohan Chen">
+  <meta property="og:description" content="我研究Game AI，也设计关卡。屏幕之外，我喜欢拍照。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.christinachen.cn/">
+  <meta property="og:image" content="https://www.christinachen.cn/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="陈墨涵个人主页 · Mohan Chen">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"Mohan Chen","alternateName":["陈墨涵","Christina Chen"],"url":"https://www.christinachen.cn/","sameAs":["https://github.com/Beiguanzhuyizhe"]}
+  </script>
+  <link rel="icon" href="/mark.svg">
+  <link rel="modulepreload" href="/vendor/three.core.min.js">
+  <link rel="modulepreload" href="/vendor/three.module.min.js">
+  <link rel="modulepreload" href="/shared.js">
+  <link rel="stylesheet" href="/base.css">
+  <link rel="stylesheet" href="/edition.css">
+  <script type="importmap">{"imports":{"three":"/vendor/three.module.min.js"}}</script>
+  <script>try{let h=document.documentElement;h.dataset.theme=localStorage.getItem('mohan-mode')||(h.dataset.edition==='a'?'dark':'light')}catch(e){}</script>
+</head>
+<body>
+<a id="skip" href="#projects">项目 / Projects</a>
+<header id="mast">
+ <a id="home" href="#home" aria-label="Mohan Chen">
+  <svg viewBox="0 0 47 34" width="44" height="34" aria-hidden="true"><path d="M4 29V12C4 2 17 2 17 12V29V12C17 2 30 2 30 12V29" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="41" cy="9" r="3.5"/><circle cx="41" cy="26" r="4.8"/></svg>
+  <span>Mohan Chen</span>
+ </a>
+ <button id="menu" aria-haspopup="dialog" aria-controls="indexDialog"><span></span><i></i></button>
+ <button id="search" aria-haspopup="dialog" aria-controls="indexDialog"><span></span><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>
+ <span class="stretch"></span>
+ <div id="langs"><button lang="en" data-lang="1">EN</button><button lang="zh-CN" data-lang="0">中</button></div>
+ <button id="lights" role="switch"><svg viewBox="0 0 24 24"><g class="sun"><circle cx="12" cy="12" r="4.3" fill="currentColor"/><path d="M12 1v2.4M12 20.6V23M1 12h2.4M20.6 12H23M4.2 4.2l1.7 1.7m12.2 12.2 1.7 1.7M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/></g><path class="moon" d="M21 14A9.3 9.3 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z" fill="currentColor"/></svg></button>
+</header>
+<div id="stage" aria-busy="true"></div>
+<div id="boot" aria-hidden="true"><svg viewBox="0 0 48 36"><path d="M5 30V13C5 2 18 2 18 13V30V13C18 2 31 2 31 13V30"/><circle cx="42" cy="10" r="3.6"/><circle cx="42" cy="27" r="4.7"/></svg></div>
+<main id="reader" tabindex="-1" inert hidden><div id="page"></div></main>
+<dialog id="indexDialog"><div class="idx-head"><input type="search" autocomplete="off" id="query"><button class="x" data-dismiss>×</button></div><div id="matches"></div></dialog>
+<dialog id="viewer"></dialog>
+<div id="toast" role="status"></div>
+<noscript><style>#boot{display:none}noscript{position:relative;display:block;top:30vh;text-align:center;margin:auto;width:86%}</style>陈墨涵 · Mohan Chen · Game AI · Photography · Level Design　<a href="/games/">游戏作品集 / Games</a>　<a href="mailto:3180257658@qq.com">Email</a></noscript>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
